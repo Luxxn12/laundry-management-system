@@ -1,36 +1,93 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Laundry Management System (LMS) - UI First
 
-## Getting Started
+Next.js App Router + TypeScript based Laundry Management System UI. Semua data memakai mock service layer (in-memory) agar siap dihubungkan ke backend di fase berikutnya.
 
-First, run the development server:
+## Quick Start
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Buka `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Demo Accounts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Email demo yang tersedia:
+- `admin@lms.id`
+- `supervisor.central@lms.id`
+- `operator.central@lms.id`
+- `courier.central@lms.id`
 
-## Learn More
+Password default semua akun seed: `laundry123`.
 
-To learn more about Next.js, take a look at the following resources:
+## Tech Stack
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Next.js (App Router) + TypeScript
+- Tailwind CSS + shadcn/ui (Radix)
+- Redux Toolkit + RTK Query skeleton
+- @tanstack/react-table v8
+- React Hook Form + Zod
+- Recharts
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Folder Structure
 
-## Deploy on Vercel
+```
+app/
+  (auth)/login
+  (app)/dashboard
+  (app)/orders
+  (app)/customers
+  (app)/inventory
+  (app)/delivery
+  (app)/reports
+  (app)/notifications
+  (app)/staff
+  (app)/outlets
+  (app)/settings
+src/
+  components/
+    ui/               # shadcn/ui components
+    layout/           # AppShell, Sidebar, Topbar
+    data-table/       # reusable DataTable (tanstack)
+    shared/           # StatusPill, MoneyText, etc.
+  mock/               # seed generators & data store
+  services/           # mock service layer (Promise + delay)
+  store/              # redux slices + RTK Query baseApi
+  types/              # types + zod schemas
+  lib/                # utils, permissions
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## shadcn/ui Setup (Reference)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Project sudah menggunakan struktur shadcn/ui. Jika ingin regenerate komponen:
+
+```bash
+npx shadcn@latest init
+```
+
+Tambahkan komponen yang dipakai:
+
+```bash
+npx shadcn@latest add button input select dialog dropdown-menu tabs badge card table skeleton sheet label
+```
+
+## Backend Integration Notes
+
+Semua data diakses via `src/services/*.service.ts`. Saat migrasi ke backend:
+
+1. Ganti implementasi service agar memanggil API nyata.
+2. Pertahankan types/DTO di `src/types`.
+3. RTK Query baseApi sudah disiapkan di `src/store/api/baseApi.ts`.
+
+## Scripts
+
+- `npm run dev` - start dev server
+- `npm run build` - build production
+- `npm run start` - run production build
+
+## Notes
+
+- UI-ready dengan mock data, tanpa backend.
+- Guards berbasis role ada di `src/components/layout/auth-guard.tsx`.
+- Export CSV tersedia di `/reports`.
